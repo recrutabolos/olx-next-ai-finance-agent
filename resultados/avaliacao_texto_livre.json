@@ -1,0 +1,13 @@
+{
+  "casos": 20,
+  "so_regras": {
+    "pedidos_100%_corretos": "9/20",
+    "fornecedor": "9/20",
+    "folha": "20/20",
+    "data": "18/20",
+    "valor": "17/20"
+  },
+  "modelos": {
+    "google_genai:gemini-3.5-flash-lite": "não medido: sem chave"
+  }
+}

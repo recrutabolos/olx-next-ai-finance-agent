@@ -1,0 +1,24 @@
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# Cores e fonte da página do case Next AI
+[theme]
+base = "light"
+primaryColor = "#6E0AD6"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FBF9FE"
+textColor = "#1E1E1E"
+linkColor = "#6E0AD6"
+borderColor = "#E7E0F3"
+baseRadius = "10px"
+buttonRadius = "10px"
+showWidgetBorder = true
+font = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+codeTextColor = "#5A0AB8"
+codeBackgroundColor = "#F5EEFF"

@@ -1,0 +1,15 @@
+# base do case e derivados: não publicar
+dados/entrada/*
+!dados/entrada/LEIA-ME.md
+dados/processado/*
+!dados/processado/.gitkeep
+base_candidato*
+*.zip
+*.db
+# segredos
+.env
+*.key
+# ambiente
+.venv/
+__pycache__/
+.pytest_cache/

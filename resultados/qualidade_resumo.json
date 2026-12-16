@@ -1,0 +1,23 @@
+{
+  "registros_lidos": 150000,
+  "pagamentos_distintos": 148159,
+  "registros_com_algum_defeito": 18286,
+  "protocolos_com_mais_de_um_registro": 1841,
+  "pagamentos_com_2a_via": 500,
+  "origem_da_data": {
+    "lida": 145933,
+    "desconhecida": 38,
+    "sequencia_de_protocolos": 1732,
+    "ano_corrigido": 456
+  },
+  "origem_do_centro_de_custo": {
+    "registro": 145105,
+    "padrao_do_fornecedor": 3019,
+    "desconhecido": 35
+  },
+  "pagamentos_sem_valor_confiavel": 1911,
+  "pagamentos_sem_protocolo": 951,
+  "fornecedores_fora_do_cadastro": 18,
+  "arquivos_com_linha_de_total": 16,
+  "arquivos_com_total_divergente": []
+}

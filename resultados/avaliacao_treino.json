@@ -1,0 +1,48 @@
+{
+  "pedidos": 200,
+  "acuracia": 1.0,
+  "matriz_real_x_previsto": {
+    "enviar": {
+      "enviar": 100,
+      "pedir_informacao": 0,
+      "escalar": 0
+    },
+    "pedir_informacao": {
+      "enviar": 0,
+      "pedir_informacao": 50,
+      "escalar": 0
+    },
+    "escalar": {
+      "enviar": 0,
+      "pedir_informacao": 0,
+      "escalar": 50
+    }
+  },
+  "envios_indevidos": 0,
+  "protocolo_correto": "152/155",
+  "arquivo_correto": "130/130",
+  "divergencias": [
+    "PED-0622",
+    "PED-4179",
+    "PED-6330"
+  ],
+  "predicoes": {
+    "total": 7800,
+    "por_acao": {
+      "enviar": 3900,
+      "pedir_informacao": 1950,
+      "escalar": 1950
+    },
+    "por_motivo": {
+      "area_dona": 3608,
+      "so_fornecedor": 975,
+      "outra_area": 975,
+      "varios_pagamentos": 975,
+      "folha_sem_permissao": 195,
+      "folha_autorizada": 292,
+      "sem_comprovante": 780
+    },
+    "envios_com_conferencia_sugerida": 309,
+    "chamadas_llm": 0
+  }
+}
