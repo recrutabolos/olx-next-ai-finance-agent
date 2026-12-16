@@ -7,7 +7,7 @@
 | API de LLM para gerar as predições | R$ 0,00 (nenhuma chamada) |
 | API do Gemini nos testes e na demonstração | R$ 0,00 (camada gratuita) |
 | LangChain, LangGraph, Streamlit e demais bibliotecas | R$ 0,00 (código aberto) |
-| Claude, usado no desenvolvimento | Minha conta pessoal no aplicativo, sem gasto com API |
+| Claude Pro, usado no desenvolvimento | R$ 100,00 por mês, assinatura pessoal que cobre o uso no aplicativo. Sem gasto com API |
 
 ## Por que Gemini no case e Haiku em produção
 
