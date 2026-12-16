@@ -81,7 +81,7 @@ python -m agente.avalia_llm     # mede o ganho do LLM em texto fora do padrão (
 
 ## Documentos
 
-- [Decisões de arquitetura e intervenção humana](docs/DECISOES_ARQUITETURA.md)
+- [Decisões de arquitetura: cada framework e o porquê, deploy e intervenção humana](docs/DECISOES_ARQUITETURA.md)
 - [Relatório de qualidade de dados](docs/RELATORIO_QUALIDADE.md)
 - [Registro do uso de IA](docs/USO_DE_IA.md)
 - [Estimativa de custo](docs/CUSTOS.md)
@@ -98,6 +98,7 @@ python -m agente.avalia_llm     # mede o ganho do LLM em texto fora do padrão (
 - **Anexar o arquivo do comprovante.** O agente aponta protocolo e arquivo; a base traz registros, não os PDFs.
 - **Ligação direta com Slack e e-mail.** O agente lê os três formatos da base, mas não fica escutando os canais, o que depende de credencial da empresa.
 - **Conversa em várias mensagens.** Quando o agente pergunta e a pessoa responde, a resposta entra como pedido novo.
+- **Deploy.** A tela roda só na máquina de quem executa. O porquê e o caminho para produção estão nas [decisões de arquitetura](docs/DECISOES_ARQUITETURA.md#onde-roda-o-que-existe-e-o-que-seria-o-deploy).
 - **Login.** Na tela, você escolhe quem está pedindo, e qualquer um abre a fila. Em produção, a identidade tem de vir do Slack ou do e-mail corporativo autenticado.
 
 ## Formato do predicoes.csv

@@ -4,16 +4,50 @@
 
 **O LLM entende e escreve. O código decide.** Enviar a quem não tem permissão é o erro mais grave do processo, então a permissão não pode depender de um modelo que às vezes erra ou que pode ser convencido pelo texto do pedido. As 6 regras são funções em `agente/politica.py`, com testes para cada uma.
 
-## Componentes
+## Frameworks e bibliotecas, etapa por etapa
 
-| Componente | Por que | Alternativa descartada |
-|---|---|---|
-| **ETL em Python** | Os 150 mil registros têm XML quebrado, linhas cortadas e colunas trocadas. Isso pede código com testes | ETL dentro do n8n: difícil de testar e pesado para 175 arquivos |
-| **SQLite** | Um arquivo, sem servidor, dá conta de 150 mil linhas | Postgres: só faz sentido com mais de um usuário gravando |
-| **Busca exata por fornecedor, data e valor** | Comprovante é dado estruturado. Ou é aquele pagamento, ou não é | RAG com embeddings: traz o registro *parecido*, e a regra 5 proíbe aproximar |
-| **LangGraph** | O atendimento tem ordem fixa e uma pausa para aprovação. O grafo garante a ordem, guarda o estado e retoma de onde parou | n8n e agente livre (ver abaixo) |
-| **Gemini Flash-Lite, via LangChain** | Camada gratuita: protótipo a custo zero. O modelo é uma linha no `.env` | Claude Haiku 5.5: mais barato em produção, e seria a escolha lá, mas sem camada gratuita ([custos](CUSTOS.md)) |
-| **Streamlit** | Mostra carga, pedido e fila em uma tela, sem servidor à parte | Front-end próprio: tempo gasto fora do problema |
+### 1. Tratamento dos dados
+
+| Ferramenta | O que faz aqui | Por que ela | Alternativa descartada |
+|---|---|---|---|
+| **Python** | Todo o ETL, em `tratamento/` | XML quebrado, linhas cortadas e colunas trocadas pedem regra própria e teste | ETL dentro do n8n: difícil de testar e pesado para 175 arquivos |
+| **lxml** | Lê os XML | Informa a linha de cada registro e acusa o arquivo malformado, que passa para uma leitura registro a registro | `xml` padrão do Python: menos informação sobre a origem do registro |
+| **openpyxl** | Lê os Excel célula a célula | O cabeçalho muda de linha, nome e ordem em cada planilha | `pandas.read_excel`: supõe cabeçalho fixo e converte tipos sozinho, o que esconderia defeitos |
+| **RapidFuzz** | Compara nomes com erro de digitação | Conta letras trocadas, rápido, e deixa definir um limite rígido | Semelhança por IA: aproximaria empresas diferentes |
+| **SQLite** | Guarda a base limpa e o histórico | Já vem com o Python, é um arquivo só e dá conta de 150 mil linhas | Postgres: só faz sentido com vários usuários gravando |
+
+### 2. Agente
+
+| Ferramenta | O que faz aqui | Por que ela | Alternativa descartada |
+|---|---|---|---|
+| **LangChain** | Conversa com o modelo e devolve os dados do pedido em campos definidos | Trocar Gemini por Claude é uma linha no `.env`, sem mudar código | Chamar a API do Google direto: prenderia o projeto a um fornecedor |
+| **LangGraph** | Controla a ordem: entender, decidir, redigir, travar, aprovar | Garante que nenhuma etapa seja pulada, pausa para a aprovação humana e retoma mesmo depois de fechar o programa | n8n e agente livre (ver abaixo) |
+| **Pydantic** | Define e valida os campos que o modelo pode devolver | Resposta fora do formato é barrada antes de chegar às regras | Ler texto solto do modelo: frágil |
+| **Gemini 3.5 Flash-Lite** | Entende o pedido e escreve a resposta | **Camada gratuita:** protótipo a custo zero | Claude Haiku 5.5: mais barato em produção, e seria a escolha lá, mas sem camada gratuita ([custos](CUSTOS.md)) |
+| **Busca exata e regras em Python** | Acham o pagamento e verificam a permissão | Ou é aquele pagamento, ou não é. E dá para testar | RAG com embeddings: traz o registro *parecido*, e a regra 5 proíbe aproximar |
+
+### 3. Tela e testes
+
+| Ferramenta | O que faz aqui | Por que ela | Alternativa descartada |
+|---|---|---|---|
+| **Streamlit** | Carga da base, pedido e fila do financeiro em uma tela | Tudo em Python, sem front-end separado. O tempo foi para as regras e os dados | React com API: mais flexível, mas é outro projeto para manter |
+| **pytest** | Testa leitura, limpeza, as 6 regras, o grafo e a trava | Padrão em Python; roda em segundos, sem base nem chave | Conferir à mão: não pega o que quebra depois |
+
+## Onde roda: o que existe e o que seria o deploy
+
+**Hoje não há deploy.** O Streamlit roda na máquina de quem executa (`streamlit run app.py`) e só aceita acesso dela, por configuração. Foi uma escolha: a base não pode ser publicada, e a tela ainda não tem login.
+
+O Streamlit Community Cloud colocaria a tela no ar de graça, direto do GitHub. Descartei porque o aplicativo precisaria da base, que o case proíbe no repositório, e porque deixaria a fila do financeiro aberta a qualquer pessoa com o link.
+
+Em produção, o caminho seria:
+
+1. Empacotar em contêiner e hospedar na nuvem da empresa, atrás do login corporativo.
+2. Ligar os pedidos ao Slack e ao e-mail. O Streamlit ficaria só como painel do financeiro, com acesso por perfil.
+3. Trocar o SQLite por Postgres e agendar o ETL.
+4. Passar do Gemini gratuito para o Claude Haiku 5.5.
+5. Medir toda semana a taxa de escalonamento e as recusas da trava.
+
+## Alternativas que pesaram na decisão
 
 ### Por que não n8n
 
@@ -70,7 +104,3 @@ No `predicoes.csv`, esses 309 aparecem como `enviar`, porque essa é a decisão 
 - **Finanças pedindo comprovante que não é de folha:** vale a regra 2, sem exceção.
 - **Pergunta a quem talvez não tenha permissão:** com vários pagamentos possíveis, o agente pergunta antes de checar a área, como no gabarito. Nada sobre os pagamentos é revelado.
 - **Pagamento com registro sem protocolo:** não deduzo o protocolo pela sequência, embora fosse possível. Seria inventar um identificador.
-
-## Em produção
-
-Ligar Slack e e-mail autenticados no lugar da tela, separar o acesso à fila por perfil, trocar SQLite por Postgres, agendar o ETL e passar do Gemini gratuito para o Claude Haiku 5.5, mais barato no uso pago. Medir toda semana a taxa de escalonamento e as recusas da trava.
