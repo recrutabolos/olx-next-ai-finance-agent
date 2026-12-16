@@ -30,7 +30,7 @@ def rascunho(d: Decisao, e: Extracao, nome: str | None, fornecedor: str | None) 
         }.get(d.motivo, "Esse comprovante precisa de liberação do time financeiro.")
         return f"{oi} {meio}\nEncaminhei seu pedido ao time financeiro, que vai retornar para você."
     if d.motivo == "sem_fornecedor":
-        falta = "Para localizar o comprovante, preciso do nome do fornecedor e da data ou do valor do pagamento."
+        falta = "Pode me informar o nome do fornecedor e a data ou o valor do pagamento?"
     elif d.motivo == "varios_pagamentos":
         falta = (f"Há mais de um pagamento para {forn} que atende ao que você descreveu.\n"
                  "Pode me informar a data exata ou o valor do pagamento?")

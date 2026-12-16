@@ -120,6 +120,12 @@ def test_rascunhos_passam_na_trava_e_nao_vazam(motor):
         assert problemas_na_resposta(a.resposta, a.decisao) == [] and len(a.resposta.splitlines()) <= 5
 
 
+def test_mensagem_fora_do_assunto_vira_pergunta_que_passa_na_trava(motor):
+    """Achado no uso real: o texto padrão deste caso não tinha pergunta e a trava recusava a versão do LLM."""
+    a = pede(motor, "Boa noite")
+    assert a.decisao.motivo == "sem_fornecedor" and problemas_na_resposta(a.resposta, a.decisao) == []
+
+
 @pytest.mark.parametrize("sufixo, erro", [(" Conta 001/1234/56789-0", "dado_bancario"), (" conta 567890", "dado_bancario"),
                                           (" Outro de R$ 9.999,99", "valor_estranho"), ("\na\nb\nc\nd", "mais_de_5_linhas")])
 def test_trava_recusa_texto_do_llm(motor, sufixo, erro):

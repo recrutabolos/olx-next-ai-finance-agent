@@ -12,12 +12,12 @@
 | **SQLite** | Um arquivo, sem servidor, dá conta de 150 mil linhas | Postgres: só faz sentido com mais de um usuário gravando |
 | **Busca exata por fornecedor, data e valor** | Comprovante é dado estruturado. Ou é aquele pagamento, ou não é | RAG com embeddings: traz o registro *parecido*, e a regra 5 proíbe aproximar |
 | **LangGraph** | O atendimento tem ordem fixa e uma pausa para aprovação. O grafo garante a ordem, guarda o estado e retoma de onde parou | n8n e agente livre (ver abaixo) |
-| **Gemini Flash-Lite, via LangChain** | Camada gratuita no protótipo e tarefa curta. O modelo é uma linha no `.env` | Modelo maior: custo maior para ler uma frase |
+| **Gemini Flash-Lite, via LangChain** | Camada gratuita: protótipo a custo zero. O modelo é uma linha no `.env` | Claude Haiku 5.5: mais barato em produção, e seria a escolha lá, mas sem camada gratuita ([custos](CUSTOS.md)) |
 | **Streamlit** | Mostra carga, pedido e fila em uma tela, sem servidor à parte | Front-end próprio: tempo gasto fora do problema |
 
 ### Por que não n8n
 
-A primeira versão usava n8n Cloud e chegou a rodar em teste local. Foi trocada por três motivos:
+A ideia original era fazer o ETL em Python e usar o n8n com um agente de IA para responder. Essa versão chegou a rodar em teste local, mas optei por LangChain por três motivos:
 
 1. A base fica na máquina, então o n8n Cloud precisaria de um túnel até ela. É mais um ponto de falha e de exposição.
 2. Quem avalia o repositório precisaria de conta e credenciais para ver funcionar. Agora basta instalar.
@@ -73,4 +73,4 @@ No `predicoes.csv`, esses 309 aparecem como `enviar`, porque essa é a decisão 
 
 ## Em produção
 
-Ligar Slack e e-mail autenticados no lugar da tela, separar o acesso à fila por perfil, trocar SQLite por Postgres e agendar o ETL. Medir toda semana a taxa de escalonamento e as recusas da trava.
+Ligar Slack e e-mail autenticados no lugar da tela, separar o acesso à fila por perfil, trocar SQLite por Postgres, agendar o ETL e passar do Gemini gratuito para o Claude Haiku 5.5, mais barato no uso pago. Medir toda semana a taxa de escalonamento e as recusas da trava.
