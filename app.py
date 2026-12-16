@@ -13,7 +13,7 @@ from agente.llm import carrega_env, cria_llm, nome_do_modelo
 from agente.motor import BANCO, BASE, RAIZ, Motor
 from tratamento import pipeline
 
-st.set_page_config(page_title="Agente de comprovantes", page_icon=":material/receipt_long:", layout="wide")
+st.set_page_config(page_title="Crivo", page_icon=":material/receipt_long:", layout="wide")
 carrega_env()
 ACOES = {"enviar": "Enviar", "pedir_informacao": "Pedir informação", "escalar": "Escalar"}
 CSS = """<style>
@@ -76,8 +76,8 @@ def ultimo(nome: str):
 st.html(CSS)
 modelo = cria_llm()
 st.html(f"""<div class="topo"><div class="sobre">Case Next AI &nbsp;|&nbsp; dados 100% fictícios</div>
-<h1>Agente de comprovantes</h1>
-<p>O modelo entende o pedido e escreve a resposta. Quem decide são as 6 regras da política.</p>
+<h1>Crivo</h1>
+<p>Agente de comprovantes do financeiro. A IA entende o pedido e escreve a resposta; quem decide são as 6 regras da política.</p>
 <span class="pill {'ok' if modelo else ''}">{escape(nome_do_modelo().split(':')[-1]) if modelo
 else 'Sem chave de LLM no .env: só regras e resposta padrão'}</span></div>""")
 pronto = BANCO.exists()

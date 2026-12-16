@@ -1,6 +1,6 @@
-# Agente de comprovantes de pagamento
+# Crivo: agente de comprovantes do financeiro
 
-Agente que atende pedidos internos de comprovante. Para cada pedido, decide entre **enviar**, **pedir informação** ou **escalar** para o financeiro, seguindo as 6 regras da política. Case prático do programa Next AI, com dados 100% fictícios.
+O Crivo atende pedidos internos de comprovante de pagamento. O nome vem da ideia central: nada sai sem passar pelo crivo da política. Para cada pedido, decide entre **enviar**, **pedir informação** ou **escalar** para o financeiro, seguindo as 6 regras da política. Case prático do programa Next AI, com dados 100% fictícios.
 
 | Resultado | |
 |---|---|
