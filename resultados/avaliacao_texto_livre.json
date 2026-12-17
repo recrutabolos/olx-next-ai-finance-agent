@@ -8,6 +8,16 @@
     "valor": "17/20"
   },
   "modelos": {
-    "google_genai:gemini-3.5-flash-lite": "não medido: sem chave"
+    "google_genai:gemini-3.5-flash-lite": {
+      "pedidos_100%_corretos": "15/20",
+      "fornecedor": "17/20",
+      "folha": "20/20",
+      "data": "19/20",
+      "valor": "19/20",
+      "chamadas_com_falha": 1,
+      "tokens_entrada": 2983,
+      "tokens_saida": 1413,
+      "segundos_por_pedido": 2.95
+    }
   }
 }

@@ -75,7 +75,18 @@ Para redigir, ele recebe o pedido, a ação e uma resposta modelo, com o primeir
 
 **Por que as predições não usaram o LLM.** Os 8.000 pedidos seguem 38 modelos de frase. As regras de extração leem todos, em 5 segundos, sem custo e com o mesmo resultado a cada execução. Chamar o modelo só acrescentaria custo e variação.
 
-**Por que ele está no agente mesmo assim.** Gente de verdade não escreve em 38 modelos. Em `testes/casos_texto_livre.json` há 20 pedidos fora do padrão, e as regras sozinhas acertam 9. O número com o LLM sai de `python -m agente.avalia_llm` e fica em `resultados/avaliacao_texto_livre.json`.
+**Por que ele está no agente mesmo assim.** Gente de verdade não escreve em 38 modelos. Em `testes/casos_texto_livre.json` há 20 pedidos fora do padrão, medidos com `python -m agente.avalia_llm`:
+
+| O que foi entendido | Só regras | Regras + Gemini |
+|---|---:|---:|
+| **Pedido inteiro** | **9 de 20** | **15 de 20** |
+| Fornecedor | 9 de 20 | 17 de 20 |
+| Data | 18 de 20 | 19 de 20 |
+| Valor | 17 de 20 | 19 de 20 |
+
+O maior ganho está no nome do fornecedor, que é justamente o que varia mais em texto livre. Uma das 20 chamadas ao Gemini falhou, e nesse caso valeu só a leitura das regras, como acontece no uso real. A média foi de 2,95 segundos por pedido.
+
+São só 20 casos, escritos para este teste: servem para comparar, não para prever o acerto em produção. Nos pedidos que o agente lê errado, a verificação de permissão continua valendo, porque não depende do LLM.
 
 ## Proteções
 

@@ -64,7 +64,7 @@ Foi a sugestão mais importante. Enviar um comprovante a quem não pode ver é o
 
 ### Aceitei: não usar LLM nas predições
 
-Parece estranho num case de IA, mas os 8.000 pedidos seguem 38 modelos de frase. As regras leem todos em segundos, sem custo e com o mesmo resultado sempre. Usar IA ali seria só para dizer que usei. Ela faz diferença quando a pessoa escreve do jeito dela: em 20 pedidos fora do padrão, as regras sozinhas acertam 9.
+Parece estranho num case de IA, mas os 8.000 pedidos seguem 38 modelos de frase. As regras leem todos em segundos, sem custo e com o mesmo resultado sempre. Usar IA ali seria só para dizer que usei. Ela faz diferença quando a pessoa escreve do jeito dela: em 20 pedidos fora do padrão, escritos pela IA para este teste, as regras sozinhas acertam 9 e, com o Gemini, o agente acerta 15. Medi na minha máquina, com a camada gratuita.
 
 ### Aceitei: uma pessoa aprova a folha
 

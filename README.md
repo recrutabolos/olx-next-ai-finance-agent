@@ -11,7 +11,7 @@ O Crivo atende pedidos internos de comprovante de pagamento. O nome vem da ideia
 | Registros lidos na base | 150.000 de 150.000, em 175 arquivos |
 | Gasto com API para gerar as predições | R$ 0,00 |
 
-O gabarito tem frases muito parecidas com as dos outros 7.800 pedidos. Esses 100% valem para esse padrão de texto, não para qualquer frase. Em 20 pedidos escritos de propósito fora do padrão, as regras sozinhas entendem 9. É aí que entra o LLM ([detalhes](docs/DECISOES_ARQUITETURA.md#o-que-o-llm-faz-e-o-que-não-faz)).
+O gabarito tem frases muito parecidas com as dos outros 7.800 pedidos. Esses 100% valem para esse padrão de texto, não para qualquer frase. Em 20 pedidos escritos de propósito fora do padrão, as regras sozinhas entendem 9 e, com o Gemini, o agente entende 15. É aí que entra o LLM ([detalhes](docs/DECISOES_ARQUITETURA.md#o-que-o-llm-faz-e-o-que-não-faz)).
 
 ## Como funciona
 
